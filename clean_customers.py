@@ -3,7 +3,7 @@ import pandas as pd
 
 ID = "2026201120"
 
-def normalize_city(val: str) -> str:
+def normalize_city(val):
     s = unicodedata.normalize("NFC", str(val)).strip().lower()
     mapping = {
         "bakı": "Bakı", "baki": "Bakı", "baku": "Bakı",
@@ -13,7 +13,7 @@ def normalize_city(val: str) -> str:
     }
     return mapping.get(s, s.title())
 
-def normalize_phone(val: str) -> str:
+def normalize_phone(val):
     digits = "".join(ch for ch in str(val) if ch.isdigit())
     if digits.startswith("994") and len(digits) == 12:
         digits = "0" + digits[3:]
@@ -21,7 +21,7 @@ def normalize_phone(val: str) -> str:
         return f"+994-{digits[1:3]}-{digits[3:]}"
     return str(val).strip()
 
-def clean_customers(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+def clean_customers(df):
     logs = []
     c = df.copy()
     
@@ -66,5 +66,3 @@ if __name__ == "__main__":
     cleaned, logs = clean_customers(customers)
     print("Cleaned customers shape:", cleaned.shape)
     print(cleaned["city"].value_counts())
-    for row in logs:
-        print(row)
