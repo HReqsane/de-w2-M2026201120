@@ -1,0 +1,12 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb,addim,evvel_setir,sonra_setir,tesir_eden_setir,sebeb
+customers_drop_duplicates,2137.0,2120.0,17.0,Unikallıq: eyni customer_id üzrə təkrarlanan 17 müştəri sətri silindi (many-to-one merge üçün),,,,,
+customers_normalize_city,2120.0,2120.0,1275.0,"Ardıcıllıq: şəhər adlarındakı boşluqlar, hərf registrləri və transliterasiyalar vahid formata gətirildi",,,,,
+customers_normalize_phone,2120.0,2120.0,2120.0,Ardıcıllıq: telefon nömrələri vahid +994-XX-XXXXXXX formatına gətirildi,,,,,
+,,,,,orders_drop_duplicates,61491.0,61120.0,371.0,Unikalliq: tekrarlanan order_id setirleri silindi
+,,,,,orders_normalize_status,61120.0,61120.0,15229.0,"Ardicilliq: status deyerleri kicik herfe (completed, new, cancelled) getirildi"
+,,,,,orders_parse_dates,61120.0,61120.0,61120.0,Ardicilliq: DD.MM.YYYY ve YYYY-MM-DD formatli tarixler vahid datetime64 tipine cevrildi
+,,,,,orders_remove_future_dates,61120.0,58716.0,2404.0,Vaxtinda olma: cari tarixden (2026-12-15) sonraki gelecek tarixli anomaliya setirleri silindi
+,,,,,orders_drop_null_amount,58716.0,58538.0,178.0,Tamliq: meblegi (amount) bos olan sifarisler gelir tehrifinin qarsisini almaq ucun silindi
+,,,,,orders_drop_nonpositive_amount,58538.0,58233.0,305.0,Duzgunluk: menfi ve ya sifir meblegli (amount <= 0) etibarsiz sifarisler silindi
+,,,,,orders_keep_outliers,58233.0,58233.0,119.0,Deqiqlik: amount > 1000 olan boyuk meblegli sifarisler B2B/iri sifaris ehtimali ile saxlanildi
+,,,,,merge_drop_unmatched_customers,58233.0,57391.0,842.0,Referans tamligi: customers cedvelinde qarsiligi olmayan (left_only) sifarisler silindi
